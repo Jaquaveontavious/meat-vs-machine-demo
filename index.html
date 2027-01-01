@@ -65,9 +65,9 @@ dl{margin:0}#st div,.st div{display:grid;grid-template-columns:128px 1fr 74px;ga
 <div id="load"><b>Meat vs Machine</b><div><i id="lb"></i></div><p id="lt" role="status">Loading the free demo</p><button id="lg" type="button" hidden>Try again</button></div>
 <script type="module">
 window.MVM_DEMO=true;window.MVM_BOARD={url:'https://www.ironoperative.com/api/scores/meat-vs-machine',board:'Best runs'};
-const $=i=>document.getElementById(i),P=["game1.txt"],T=17348983;
+const $=i=>document.getElementById(i),P=["game1.txt"],T=17661536;
 async function go(){$('lg').hidden=true;let got=0;const out=[];
-  try{for(const p of P){const r=await fetch('./'+p+'?v=abuk7mydhofl3');if(!r.ok||!r.body)throw 0;const d=r.body.getReader();for(;;){const{done,value}=await d.read();if(done)break;out.push(value);got+=value.length;$('lb').style.transform='scaleX('+Math.min(1,got/T)+')';$('lt').textContent='Loading the free demo, '+Math.min(99,Math.floor(got/T*100))+'%';}}
+  try{for(const p of P){const r=await fetch('./'+p+'?v=aijq8mydkavxa');if(!r.ok||!r.body)throw 0;const d=r.body.getReader();for(;;){const{done,value}=await d.read();if(done)break;out.push(value);got+=value.length;$('lb').style.transform='scaleX('+Math.min(1,got/T)+')';$('lt').textContent='Loading the free demo, '+Math.min(99,Math.floor(got/T*100))+'%';}}
     if(got!==T)throw 0;$('lt').textContent='Building the forest';await new Promise(r=>setTimeout(r,60));const u=URL.createObjectURL(new Blob(out,{type:'text/javascript'}));await import(u);URL.revokeObjectURL(u);$('load').remove();document.getElementById('start').focus({preventScroll:true});
   }catch(e){console.error(e);let gl=null;try{gl=document.createElement('canvas').getContext('webgl2');}catch{}$('lt').textContent=gl?'The game did not load. Check your internet and try again.':'This browser cannot draw 3D right now. Turn on hardware acceleration (or graphics acceleration) in its settings, restart it, and try again.';$('lg').hidden=false;}}
 $('lg').onclick=go;
